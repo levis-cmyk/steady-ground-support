@@ -419,6 +419,9 @@ function showResults(){
   }
 
   const waMsg = currentPath === 'self' ? MESSAGES.quizSelf : MESSAGES.quizFamily;
+  // Answers go into the message only if the person picks that button.
+  const summary = set.map((item, i) => `${i + 1}. ${item.q}\n- ${item.options.find(o => o[1] === answers[i])[0]}`).join('\n');
+  const waMsgWithAnswers = `${waMsg}\n\nResult: ${level}\n\nMy answers:\n${summary}`;
   const results = document.getElementById('results-container');
   results.classList.remove('hidden');
   const urgentNote = urgent ? `<div class="rounded-xl p-5 mb-6 crisis-strip text-sm leading-relaxed"><strong>Get help now.</strong> Go to the nearest hospital emergency department. You can also call NACADA <a href="tel:1192" class="underline">1192</a>. Don't wait for a WhatsApp reply.</div>` : '';
@@ -431,9 +434,11 @@ function showResults(){
     ${withdrawalNote}
     <p class="text-xs opacity-60 mb-6">This is a screening tool, not a diagnosis. Only a licensed professional can assess your situation fully. Our first conversation is free and can point you to one.</p>
     <div class="flex flex-wrap gap-3">
-      <a href="${waLink(waMsg)}" target="_blank" rel="noopener" class="btn-primary font-medium px-6 py-3 rounded-full text-sm">Talk to our team</a>
-      <button onclick="resetQuiz()" class="btn-secondary font-medium px-6 py-3 rounded-full text-sm">Take again</button>
+      <a href="${waLink(waMsgWithAnswers)}" target="_blank" rel="noopener" class="btn-primary font-medium px-6 py-3 rounded-full text-sm">Send my answers on WhatsApp</a>
+      <a href="${waLink(waMsg)}" target="_blank" rel="noopener" class="btn-secondary font-medium px-6 py-3 rounded-full text-sm">Chat without sending answers</a>
+      <button onclick="resetQuiz()" class="text-sm font-medium underline px-2 py-3">Take again</button>
     </div>
+    <p class="text-xs opacity-60 mt-4">If you send your answers, our team will see them and they will stay in your WhatsApp chat. You can read and edit the message before sending. On a shared phone, you may prefer to chat without them.</p>
     <p class="text-xs opacity-50 mt-6 pt-6 border-t" style="border-color:var(--line);">In crisis? Call NACADA <a href="tel:1192" class="underline">1192</a> (toll-free, 24/7) or go to your nearest hospital emergency department.</p>
   `;
   results.scrollIntoView({behavior:'smooth', block:'center'});
