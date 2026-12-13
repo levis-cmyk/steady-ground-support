@@ -1,12 +1,12 @@
 # Steady Ground Support
 
-Confidential mental health and addiction support for people and families in Kenya. The site offers a private self-assessment, information on rehab referrals and family guidance, and a direct line to a counsellor on WhatsApp.
+Confidential mental health and addiction support for people and families in Kenya. The site offers a private self-assessment, information on rehab referrals and family guidance, and a direct line to the team on WhatsApp.
 
 > **In crisis?** Call the NACADA helpline on **1192** (toll-free, 24/7) or go to the nearest hospital emergency department. This site does not provide emergency or crisis intervention.
 
 ## What's on the site
 
-- **Self-assessment** with two tracks, one for yourself and one for a loved one. Each has five questions and a three-level result (lower, moderate or higher concern).
+- **Self-assessment** with two tracks, one for yourself and one for a loved one. Each has five scored questions, one safety question and a three-level result (lower, moderate or higher concern). Severe health or danger answers always give higher concern.
 - **Services:** free initial consultation, rehab referrals, and family support guidance.
 - **Books and guides:** *Journey to Freedom* (KES 500) and *Clinical Documentation Made Simple* (pricing on request).
 - **WhatsApp contact** with a pre-filled message suited to each button.
