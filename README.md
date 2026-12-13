@@ -15,7 +15,7 @@ The self-assessment is a screening prompt, not a diagnosis. It is not a validate
 
 ## Privacy
 
-The site has no backend or database. Quiz answers are processed in the browser and are not saved. The WhatsApp message sent after the quiz says which track was taken, but does not include answers or the result level.
+The site has no backend or database. Quiz answers are processed in the browser and are not saved. After the quiz, the person chooses whether the WhatsApp message includes their answers and result level. Either message says which track was taken.
 
 The page loads Tailwind CSS and Google Fonts from third-party servers. Conversations started on WhatsApp are handled by WhatsApp and are subject to its terms.
 
