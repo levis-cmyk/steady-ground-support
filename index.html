@@ -7,6 +7,7 @@
 <meta name="robots" content="noindex">
 <title>Confidential Addiction &amp; Mental Health Support, Kenya | Steady Ground Support</title>
 <meta name="description" content="Confidential guidance and rehab referrals in Kenya. Free consultation, self-assessment, and family support guidance — connect on WhatsApp today.">
+<meta name="theme-color" content="#24476b">
 <meta property="og:title" content="Steady Ground Support — Confidential Addiction Support, Kenya">
 <meta property="og:description" content="Free confidential consultation, rehab referrals, and family guidance.">
 <script src="https://cdn.tailwindcss.com"></script>
@@ -14,74 +15,62 @@
 <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;500;600;700&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#20241f;
-    --sand:#e9e1d1;
-    --sand-deep:#ddd2ba;
-    --sienna:#a2502c;
-    --sienna-deep:#7d3b20;
-    --olive:#4d5c3a;
-    --olive-deep:#37432a;
-    --night:#232b23;
-    --stone:#f4efe4;
-    --line:rgba(32,36,31,0.14);
+    --ink:#182533;
+    --primary:#24476b;
+    --primary-deep:#17324e;
+    --accent:#2e7d5b;
+    --accent-deep:#215e44;
+    --bg:#f5f8fa;
+    --tint:#e8eff5;
+    --tint-deep:#d5e2ec;
+    --white:#ffffff;
+    --line:rgba(36,71,107,0.16);
   }
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth; scroll-padding-top:7rem;}
   body{
-    background:var(--stone);
+    background:var(--bg);
     color:var(--ink);
     font-family:'Work Sans', sans-serif;
     -webkit-font-smoothing:antialiased;
   }
   .font-display{font-family:'Zilla Slab', serif;}
-  .strata{
-    background:
-      linear-gradient(180deg, transparent 0%, transparent 62%, var(--sand) 62%, var(--sand) 74%, var(--sand-deep) 74%, var(--sand-deep) 100%);
-  }
-  .horizon-line{
-    height:2px;
-    background:linear-gradient(90deg, transparent 0%, var(--sienna) 15%, var(--sienna) 85%, transparent 100%);
-  }
-  .grain{
-    position:relative;
-  }
-  .grain::before{
-    content:"";
-    position:absolute; inset:0;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
-    pointer-events:none;
-  }
+  .site-header{background:rgba(255,255,255,0.95); border-color:var(--line);}
+  .hero{background:radial-gradient(ellipse at 85% 0%, var(--tint-deep) 0%, transparent 55%), linear-gradient(180deg, var(--white), var(--tint));}
+  .horizon-line{height:1px; background:var(--line);}
+  .eyebrow{color:var(--accent-deep);}
   .btn-primary{
-    background:var(--sienna);
-    color:var(--stone);
+    background:var(--accent);
+    color:var(--white);
     transition:background .18s ease, transform .18s ease;
   }
-  .btn-primary:hover{background:var(--sienna-deep); transform:translateY(-1px);}
+  .btn-primary:hover{background:var(--accent-deep); transform:translateY(-1px);}
   .btn-secondary{
     background:transparent;
-    color:var(--ink);
-    border:1.5px solid var(--ink);
+    color:var(--primary);
+    border:1.5px solid var(--primary);
     transition:all .18s ease;
   }
-  .btn-secondary:hover{background:var(--ink); color:var(--stone);}
+  .btn-secondary:hover{background:var(--primary); color:var(--white);}
   .card{
-    background:var(--stone);
+    background:var(--white);
     border:1px solid var(--line);
+    box-shadow:0 1px 3px rgba(24,37,51,0.06);
   }
   .path-card{
     cursor:pointer;
     transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
   }
-  .path-card:hover{transform:translateY(-2px); box-shadow:0 8px 24px -12px rgba(32,36,31,0.25);}
-  .path-card.active{border-color:var(--sienna); background:var(--sand);}
+  .path-card:hover{transform:translateY(-2px); box-shadow:0 8px 24px -12px rgba(24,37,51,0.3);}
+  .path-card.active{border-color:var(--primary); background:var(--tint);}
   .q-option{
     cursor:pointer;
     transition:background .15s ease, border-color .15s ease;
   }
-  .q-option:hover{background:var(--sand);}
-  .q-option.selected{background:var(--sienna); color:var(--stone); border-color:var(--sienna);}
-  .progress-track{background:var(--sand-deep);}
-  .progress-fill{background:var(--sienna); transition:width .3s ease;}
+  .q-option:hover{background:var(--tint);}
+  .q-option.selected{background:var(--primary); color:var(--bg); border-color:var(--primary);}
+  .progress-track{background:var(--tint-deep);}
+  .progress-fill{background:var(--primary); transition:width .3s ease;}
   .fade-in{animation:fadeIn .5s ease both;}
   @keyframes fadeIn{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
   @media (prefers-reduced-motion: reduce){
@@ -89,13 +78,13 @@
     .path-card:hover, .btn-primary:hover{transform:none;}
   }
   a:focus-visible, button:focus-visible, [tabindex]:focus-visible{
-    outline:2px solid var(--sienna);
+    outline:2px solid var(--primary);
     outline-offset:2px;
   }
-  .crisis-strip{background:var(--night); color:var(--stone);}
+  .crisis-strip{background:var(--primary-deep); color:var(--bg);}
 </style>
 </head>
-<body class="grain">
+<body>
 
 <!-- CRISIS STRIP (always visible) -->
 <div class="crisis-strip text-xs sm:text-sm py-2 px-4 text-center">
@@ -103,18 +92,18 @@
 </div>
 
 <!-- NAV -->
-<header class="sticky top-0 z-40 bg-[var(--stone)]/95 backdrop-blur border-b" style="border-color:var(--line);">
-  <div class="max-w-6xl mx-auto px-5 sm:px-8 py-4 flex items-center justify-between">
-    <div class="font-display text-base sm:text-xl font-semibold tracking-tight whitespace-nowrap">Steady Ground <span style="color:var(--sienna);">Support</span></div>
+<header class="site-header sticky top-0 z-40 backdrop-blur border-b">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 py-3 flex items-center justify-between">
+    <div class="font-display text-base sm:text-xl font-semibold tracking-tight whitespace-nowrap">Steady Ground <span style="color:var(--primary);">Support</span></div>
     <nav class="hidden md:flex items-center gap-8 text-sm">
       <a href="#assessment" class="hover:opacity-70">Self-Assessment</a>
       <a href="#services" class="hover:opacity-70">Services</a>
       <a href="#resources" class="hover:opacity-70">Books &amp; Guides</a>
       <a href="#about" class="hover:opacity-70">About</a>
     </nav>
-    <a id="nav-cta" href="#" target="_blank" rel="noopener" class="btn-primary text-sm font-medium px-4 py-2 rounded-full whitespace-nowrap"><span class="hidden sm:inline">Message us on </span>WhatsApp</a>
+    <a id="nav-cta" href="#" target="_blank" rel="noopener" class="btn-primary text-sm font-medium px-4 py-2.5 rounded-full whitespace-nowrap"><span class="hidden sm:inline">Chat on </span>WhatsApp</a>
   </div>
-  <nav class="md:hidden flex justify-between px-5 pb-3 text-xs" aria-label="Sections">
+  <nav class="md:hidden flex justify-between px-5 text-xs [&>a]:py-3" aria-label="Sections">
     <a href="#assessment">Self-Assessment</a>
     <a href="#services">Services</a>
     <a href="#resources">Books &amp; Guides</a>
@@ -123,21 +112,21 @@
 </header>
 
 <!-- HERO -->
-<section class="strata pt-16 pb-24 sm:pt-24 sm:pb-32 px-5 sm:px-8 relative overflow-hidden">
+<section class="hero pt-14 pb-16 sm:pt-24 sm:pb-24 px-5 sm:px-8 relative overflow-hidden">
   <div class="max-w-6xl mx-auto relative">
-    <p class="uppercase tracking-[0.2em] text-xs font-medium mb-5" style="color:var(--sienna-deep);">Confidential mental health support &middot; Nairobi &amp; nationwide referral network</p>
-    <h1 class="font-display text-4xl sm:text-6xl leading-[1.08] font-semibold max-w-3xl">
+    <p class="eyebrow uppercase tracking-[0.2em] text-xs font-semibold mb-5">Confidential mental health support &middot; Nairobi &amp; nationwide referral network</p>
+    <h1 class="font-display text-4xl sm:text-6xl leading-[1.08] font-semibold max-w-3xl" style="color:var(--primary-deep);">
       You don't have to carry this alone.
     </h1>
     <p class="mt-6 text-base sm:text-lg max-w-xl leading-relaxed" style="color:var(--ink); opacity:0.85;">
       Whether it's you struggling with addiction, or you're watching someone you love disappear into it, there is solid ground here. We offer confidential, judgement-free guidance and referrals to trusted treatment centres.
     </p>
     <div class="mt-9 flex flex-wrap gap-4">
-      <a href="#" class="hero-whatsapp-cta btn-primary font-medium px-6 py-3.5 rounded-full text-sm sm:text-base" target="_blank" rel="noopener">Start a free, confidential chat</a>
+      <a href="#" class="hero-whatsapp-cta btn-primary font-medium px-6 py-3.5 rounded-full text-sm sm:text-base" target="_blank" rel="noopener">Chat privately on WhatsApp</a>
       <a href="#assessment" class="btn-secondary font-medium px-6 py-3.5 rounded-full text-sm sm:text-base">Take the self-assessment</a>
     </div>
-    <div class="horizon-line mt-16 sm:mt-24"></div>
-    <p class="mt-4 text-xs sm:text-sm opacity-60">A team including licensed psychologists and a psychiatric nurse &middot; Connected to an inpatient rehabilitation centre &amp; a vetted network of treatment facilities across Kenya</p>
+    <div class="horizon-line mt-14 sm:mt-20"></div>
+    <p class="mt-4 text-xs sm:text-sm opacity-70">A team including licensed psychologists and a psychiatric nurse &middot; Connected to an inpatient rehabilitation centre &amp; a vetted network of treatment facilities across Kenya</p>
   </div>
 </section>
 
@@ -146,25 +135,31 @@
   <div class="max-w-6xl mx-auto">
     <h2 class="font-display text-3xl sm:text-4xl font-semibold text-center">Where are you starting from?</h2>
     <p class="text-center mt-3 opacity-75 max-w-lg mx-auto">There's no wrong door. Choose what fits, and we'll meet you there.</p>
-    <div class="grid sm:grid-cols-2 gap-6 mt-12">
+    <div class="grid md:grid-cols-3 gap-6 mt-12">
       <a href="#assessment" onclick="selectPath('self')" class="path-card card rounded-2xl p-8">
-        <p class="text-xs uppercase tracking-widest opacity-60 mb-3">For yourself</p>
+        <p class="eyebrow text-xs uppercase tracking-widest font-semibold mb-3">For me</p>
         <h3 class="font-display text-2xl font-semibold mb-3">I'm struggling with addiction</h3>
         <p class="text-sm leading-relaxed opacity-80">Take a private self-assessment, understand your options, and talk to someone who won't judge you for being honest.</p>
-        <span class="inline-block mt-5 text-sm font-medium" style="color:var(--sienna-deep);">Begin here &rarr;</span>
+        <span class="inline-block mt-5 text-sm font-medium" style="color:var(--primary-deep);">Begin here &rarr;</span>
       </a>
       <a href="#assessment" onclick="selectPath('family')" class="path-card card rounded-2xl p-8">
-        <p class="text-xs uppercase tracking-widest opacity-60 mb-3">For a loved one</p>
+        <p class="eyebrow text-xs uppercase tracking-widest font-semibold mb-3">For my family</p>
         <h3 class="font-display text-2xl font-semibold mb-3">Someone I love is struggling</h3>
         <p class="text-sm leading-relaxed opacity-80">Get guidance on how to approach them, what treatment options exist, and how to care for yourself while you support them.</p>
-        <span class="inline-block mt-5 text-sm font-medium" style="color:var(--sienna-deep);">Begin here &rarr;</span>
+        <span class="inline-block mt-5 text-sm font-medium" style="color:var(--primary-deep);">Begin here &rarr;</span>
+      </a>
+      <a href="#resources" class="path-card card rounded-2xl p-8">
+        <p class="eyebrow text-xs uppercase tracking-widest font-semibold mb-3">For practitioners</p>
+        <h3 class="font-display text-2xl font-semibold mb-3">I work in treatment or counselling</h3>
+        <p class="text-sm leading-relaxed opacity-80">Find our practical guide to clean, compliant clinical documentation.</p>
+        <span class="inline-block mt-5 text-sm font-medium" style="color:var(--primary-deep);">See the guide &rarr;</span>
       </a>
     </div>
   </div>
 </section>
 
 <!-- ASSESSMENT -->
-<section class="py-20 px-5 sm:px-8" id="assessment" style="background:var(--sand);">
+<section class="py-20 px-5 sm:px-8" id="assessment" style="background:var(--tint);">
   <div class="max-w-2xl mx-auto">
     <h2 class="font-display text-3xl sm:text-4xl font-semibold text-center">Self-Assessment</h2>
     <p class="text-center mt-3 opacity-75 text-sm">Private. Not saved anywhere. Takes about 2 minutes.</p>
@@ -186,8 +181,8 @@
       </div>
       <div id="question-container" class="card rounded-2xl p-7 sm:p-9 fade-in"></div>
       <div class="flex justify-between mt-6">
-        <button id="back-btn" onclick="prevQuestion()" class="text-sm font-medium opacity-60 hover:opacity-100">&larr; Back</button>
-        <button onclick="resetQuiz()" class="text-sm font-medium opacity-60 hover:opacity-100">Start over</button>
+        <button id="back-btn" onclick="prevQuestion()" class="text-sm font-medium opacity-70 hover:opacity-100 py-3 px-2">&larr; Back</button>
+        <button onclick="resetQuiz()" class="text-sm font-medium opacity-70 hover:opacity-100 py-3 px-2">Start over</button>
       </div>
     </div>
 
@@ -202,17 +197,17 @@
     <h2 class="font-display text-3xl sm:text-4xl font-semibold text-center mb-14">How we can help</h2>
     <div class="grid sm:grid-cols-3 gap-6">
       <div class="card rounded-2xl p-7">
-        <div class="w-10 h-1 rounded-full mb-5" style="background:var(--sienna);"></div>
+        <div class="w-10 h-1 rounded-full mb-5" style="background:var(--primary);"></div>
         <h3 class="font-display text-xl font-semibold mb-2">Free Initial Consultation</h3>
         <p class="text-sm leading-relaxed opacity-80">A private conversation at no cost and no obligation. We listen first, then help you map out a route to the right treatment.</p>
       </div>
       <div class="card rounded-2xl p-7">
-        <div class="w-10 h-1 rounded-full mb-5" style="background:var(--olive);"></div>
+        <div class="w-10 h-1 rounded-full mb-5" style="background:var(--accent);"></div>
         <h3 class="font-display text-xl font-semibold mb-2">Rehab Referrals</h3>
         <p class="text-sm leading-relaxed opacity-80">Direct placement support into our inpatient facility or our vetted network of licensed treatment centres across Kenya.</p>
       </div>
       <div class="card rounded-2xl p-7">
-        <div class="w-10 h-1 rounded-full mb-5" style="background:var(--sienna-deep);"></div>
+        <div class="w-10 h-1 rounded-full mb-5" style="background:var(--primary-deep);"></div>
         <h3 class="font-display text-xl font-semibold mb-2">Family Support Guidance</h3>
         <p class="text-sm leading-relaxed opacity-80">Practical guidance for families &mdash; how to talk to a loved one, set boundaries, and hold on to your own wellbeing through it.</p>
       </div>
@@ -224,7 +219,7 @@
 </section>
 
 <!-- BOOKS / GUIDES -->
-<section class="py-20 px-5 sm:px-8" id="resources" style="background:var(--sand);">
+<section class="py-20 px-5 sm:px-8" id="resources" style="background:var(--tint);">
   <div class="max-w-6xl mx-auto">
     <h2 class="font-display text-3xl sm:text-4xl font-semibold text-center mb-4">Resources you can keep</h2>
     <p class="text-center opacity-75 max-w-lg mx-auto mb-14">Written for real situations, not textbooks.</p>
