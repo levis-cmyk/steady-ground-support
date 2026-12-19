@@ -17,18 +17,18 @@ The self-assessment is a screening prompt, not a diagnosis. It is not a validate
 
 The site has no backend or database. Quiz answers are processed in the browser and are not saved. After the quiz, the person chooses whether the WhatsApp message includes their answers and result level. Either message says which track was taken.
 
-The page loads Tailwind CSS and Google Fonts from third-party servers. Conversations started on WhatsApp are handled by WhatsApp and are subject to its terms.
+The page loads no third-party scripts, styles or fonts. Tailwind CSS is built into `styles.css`, and the two fonts are served from the `fonts/` folder, so visitors' browsers only talk to this site. Conversations started on WhatsApp are handled by WhatsApp and are subject to its terms.
 
 ## Built with
 
-- HTML and vanilla JavaScript in a single file (`index.html`)
-- [Tailwind CSS](https://tailwindcss.com/) via CDN, plus custom CSS
-- Zilla Slab and Work Sans from Google Fonts
+- HTML and vanilla JavaScript in a single file (`index.html`), plus a self-contained `404.html`
+- [Tailwind CSS](https://tailwindcss.com/) v3, built into `styles.css`, plus custom CSS
+- Zilla Slab and Work Sans, self-hosted in `fonts/` (SIL Open Font Licence, licences included)
 - GitHub Pages for hosting
 
 ## Run it locally
 
-No build step or dependencies to install.
+You only need Node.js if you change the design (see below). To just view the site:
 
 ```bash
 git clone https://github.com/levis-cmyk/steady-ground-support.git
@@ -38,17 +38,27 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000>.
 
+## Rebuilding the styles
+
+`styles.css` is generated and committed, because GitHub Pages does not run a build. After you add or change any Tailwind class in `index.html`, rebuild it and commit the result:
+
+```bash
+npm install     # first time only
+npm run build
+```
+
 ## Editing the site
 
-Everything is in `index.html`.
+Almost everything is in `index.html`.
 
 | To change | Look for |
 | --- | --- |
-| WhatsApp number | `WHATSAPP_NUMBER` (international format, no `+` or spaces) |
+| WhatsApp number | `WHATSAPP_NUMBER` (international format, no `+` or spaces). The same number is also written into the `href` of each WhatsApp button, the `<noscript>` banner and `404.html`, so that links still work without JavaScript. Search for the number and change every match. |
 | Pre-filled WhatsApp messages | `MESSAGES` |
 | Quiz questions and scores | `QUESTIONS` |
 | Result thresholds and wording | `showResults()` |
-| Colours | CSS variables under `:root` |
+| Colours | CSS variables under `:root` (and the copy in `404.html`) |
+| Going live | Follow `LAUNCH.md` |
 
 ## Copyright
 
