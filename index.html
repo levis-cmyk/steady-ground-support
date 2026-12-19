@@ -8,12 +8,22 @@
 <title>Confidential Addiction &amp; Mental Health Support, Kenya | Steady Ground Support</title>
 <meta name="description" content="Confidential guidance and rehab referrals in Kenya. Free consultation, self-assessment, and family support guidance — connect on WhatsApp today.">
 <meta name="theme-color" content="#24476b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Steady Ground Support">
 <meta property="og:title" content="Steady Ground Support — Confidential Addiction Support, Kenya">
 <meta property="og:description" content="Free confidential consultation, rehab referrals, and family guidance.">
-<script src="https://cdn.tailwindcss.com"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;500;600;700&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<!-- LAUNCH: canonical, og:url and og:image need the final domain. See LAUNCH.md -->
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/work-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/zilla-slab-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
 <style>
+  /* Fonts are served from /fonts so visitors' browsers never contact Google. Latin subset only. */
+  @font-face{font-family:'Work Sans'; font-style:normal; font-weight:400; font-display:swap; src:url('fonts/work-sans-latin-400-normal.woff2') format('woff2');}
+  @font-face{font-family:'Work Sans'; font-style:normal; font-weight:500; font-display:swap; src:url('fonts/work-sans-latin-500-normal.woff2') format('woff2');}
+  @font-face{font-family:'Work Sans'; font-style:normal; font-weight:600; font-display:swap; src:url('fonts/work-sans-latin-600-normal.woff2') format('woff2');}
+  @font-face{font-family:'Zilla Slab'; font-style:normal; font-weight:600; font-display:swap; src:url('fonts/zilla-slab-latin-600-normal.woff2') format('woff2');}
   :root{
     --ink:#182533;
     --primary:#24476b;
@@ -86,6 +96,14 @@
 </head>
 <body>
 
+<noscript>
+  <div style="background:#fff3cd; color:#182533; padding:12px 16px; text-align:center; font-size:14px; line-height:1.5;">
+    Some parts of this page, like the self-assessment, need JavaScript. You can still reach us:
+    <a href="https://wa.me/254707848707?text=Hi%2C%20I'd%20like%20to%20book%20a%20free%20confidential%20consultation%20with%20Steady%20Ground%20Support." style="text-decoration:underline; font-weight:600;">chat on WhatsApp</a>
+    or call NACADA <a href="tel:1192" style="text-decoration:underline; font-weight:600;">1192</a> (toll-free).
+  </div>
+</noscript>
+
 <!-- CRISIS STRIP (always visible) -->
 <div class="crisis-strip text-xs sm:text-sm py-2 px-4 text-center">
   In immediate danger or crisis? Call <a href="tel:1192" class="underline font-medium">NACADA 1192</a> (toll-free) or go to your nearest hospital emergency department now.
@@ -95,15 +113,15 @@
 <header class="site-header sticky top-0 z-40 backdrop-blur border-b">
   <div class="max-w-6xl mx-auto px-5 sm:px-8 py-3 flex items-center justify-between">
     <div class="font-display text-base sm:text-xl font-semibold tracking-tight whitespace-nowrap">Steady Ground <span style="color:var(--primary);">Support</span></div>
-    <nav class="hidden md:flex items-center gap-8 text-sm">
+    <nav class="hidden md:flex items-center gap-8 text-sm" aria-label="Main">
       <a href="#assessment" class="hover:opacity-70">Self-Assessment</a>
       <a href="#services" class="hover:opacity-70">Services</a>
       <a href="#resources" class="hover:opacity-70">Books &amp; Guides</a>
       <a href="#about" class="hover:opacity-70">About</a>
     </nav>
-    <a id="nav-cta" href="#" target="_blank" rel="noopener" class="btn-primary text-sm font-medium px-4 py-2.5 rounded-full whitespace-nowrap"><span class="hidden sm:inline">Chat on </span>WhatsApp</a>
+    <a id="nav-cta" href="https://wa.me/254707848707?text=Hi%2C%20I'd%20like%20to%20book%20a%20free%20confidential%20consultation%20with%20Steady%20Ground%20Support." target="_blank" rel="noopener" class="btn-primary text-sm font-medium px-4 py-2.5 rounded-full whitespace-nowrap"><span class="hidden sm:inline">Chat on </span>WhatsApp</a>
   </div>
-  <nav class="md:hidden flex justify-between px-5 text-xs [&>a]:py-3" aria-label="Sections">
+  <nav class="md:hidden flex flex-wrap justify-between gap-x-4 px-5 text-xs [&>a]:py-3" aria-label="Sections">
     <a href="#assessment">Self-Assessment</a>
     <a href="#services">Services</a>
     <a href="#resources">Books &amp; Guides</a>
@@ -111,6 +129,7 @@
   </nav>
 </header>
 
+<main id="main">
 <!-- HERO -->
 <section class="hero pt-14 pb-16 sm:pt-24 sm:pb-24 px-5 sm:px-8 relative overflow-hidden">
   <div class="max-w-6xl mx-auto relative">
@@ -122,7 +141,7 @@
       Whether it's you struggling with addiction, or you're watching someone you love disappear into it, there is solid ground here. We offer confidential, judgement-free guidance and referrals to trusted treatment centres.
     </p>
     <div class="mt-9 flex flex-wrap gap-4">
-      <a href="#" class="hero-whatsapp-cta btn-primary font-medium px-6 py-3.5 rounded-full text-sm sm:text-base" target="_blank" rel="noopener">Chat privately on WhatsApp</a>
+      <a href="https://wa.me/254707848707?text=Hi%2C%20I'd%20like%20to%20book%20a%20free%20confidential%20consultation%20with%20Steady%20Ground%20Support." class="hero-whatsapp-cta btn-primary font-medium px-6 py-3.5 rounded-full text-sm sm:text-base" target="_blank" rel="noopener">Chat privately on WhatsApp</a>
       <a href="#assessment" class="btn-secondary font-medium px-6 py-3.5 rounded-full text-sm sm:text-base">Take the self-assessment</a>
     </div>
     <div class="horizon-line mt-14 sm:mt-20"></div>
@@ -179,7 +198,7 @@
       <div class="progress-track h-1.5 rounded-full overflow-hidden mb-8">
         <div id="progress-fill" class="progress-fill h-full" style="width:0%;"></div>
       </div>
-      <div id="question-container" class="card rounded-2xl p-7 sm:p-9 fade-in"></div>
+      <div id="question-container" aria-live="polite" class="card rounded-2xl p-7 sm:p-9 fade-in"></div>
       <div class="flex justify-between mt-6">
         <button id="back-btn" onclick="prevQuestion()" class="text-sm font-medium opacity-70 hover:opacity-100 py-3 px-2">&larr; Back</button>
         <button onclick="resetQuiz()" class="text-sm font-medium opacity-70 hover:opacity-100 py-3 px-2">Start over</button>
@@ -187,7 +206,7 @@
     </div>
 
     <!-- Results -->
-    <div id="results-container" class="mt-10 hidden card rounded-2xl p-7 sm:p-9 fade-in"></div>
+    <div id="results-container" aria-live="polite" class="mt-10 hidden card rounded-2xl p-7 sm:p-9 fade-in"></div>
   </div>
 </section>
 
@@ -213,7 +232,7 @@
       </div>
     </div>
     <div class="text-center mt-12">
-      <a href="#" class="services-whatsapp-cta btn-primary font-medium px-6 py-3.5 rounded-full text-sm sm:text-base inline-block" target="_blank" rel="noopener">Book a free consultation</a>
+      <a href="https://wa.me/254707848707?text=Hi%2C%20I'd%20like%20to%20book%20a%20free%20confidential%20consultation%20with%20Steady%20Ground%20Support." class="services-whatsapp-cta btn-primary font-medium px-6 py-3.5 rounded-full text-sm sm:text-base inline-block" target="_blank" rel="noopener">Book a free consultation</a>
     </div>
   </div>
 </section>
@@ -225,21 +244,21 @@
     <p class="text-center opacity-75 max-w-lg mx-auto mb-14">Written for real situations, not textbooks.</p>
     <div class="grid sm:grid-cols-2 gap-6">
       <div class="card rounded-2xl p-8 flex flex-col">
-        <p class="text-xs uppercase tracking-widest opacity-60 mb-3">For individuals &amp; families</p>
+        <p class="text-xs uppercase tracking-widest opacity-70 mb-3">For individuals &amp; families</p>
         <h3 class="font-display text-2xl font-semibold mb-2">Journey to Freedom</h3>
         <p class="text-sm leading-relaxed opacity-80 flex-grow">A grounded, honest guide through recovery &mdash; for those going through it, and those walking alongside them.</p>
-        <div class="flex items-center justify-between mt-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mt-6">
           <span class="font-display text-xl font-semibold">KES 500</span>
-          <a href="#" class="book-whatsapp-cta btn-secondary text-sm font-medium px-5 py-2.5 rounded-full" target="_blank" rel="noopener">Order via WhatsApp</a>
+          <a href="https://wa.me/254707848707?text=Hi%2C%20I'd%20like%20to%20order%20a%20copy%20of%20%22Journey%20to%20Freedom%22%20(KES%20500)." class="book-whatsapp-cta btn-secondary text-sm font-medium px-5 py-2.5 rounded-full" target="_blank" rel="noopener">Order via WhatsApp</a>
         </div>
       </div>
       <div class="card rounded-2xl p-8 flex flex-col">
-        <p class="text-xs uppercase tracking-widest opacity-60 mb-3">For practitioners</p>
+        <p class="text-xs uppercase tracking-widest opacity-70 mb-3">For practitioners</p>
         <h3 class="font-display text-2xl font-semibold mb-2">Clinical Documentation Made Simple</h3>
         <p class="text-sm leading-relaxed opacity-80 flex-grow">A practical guide to clean, compliant clinical documentation for counsellors and treatment staff in the Kenyan context.</p>
-        <div class="flex items-center justify-between mt-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mt-6">
           <span class="font-display text-xl font-semibold">Ask for pricing</span>
-          <a href="#" class="guide-whatsapp-cta btn-secondary text-sm font-medium px-5 py-2.5 rounded-full" target="_blank" rel="noopener">Ask on WhatsApp</a>
+          <a href="https://wa.me/254707848707?text=Hi%2C%20I'm%20a%20practitioner%20interested%20in%20the%20%22Clinical%20Documentation%20Made%20Simple%22%20guide.%20Could%20you%20share%20pricing%3F" class="guide-whatsapp-cta btn-secondary text-sm font-medium px-5 py-2.5 rounded-full" target="_blank" rel="noopener">Ask on WhatsApp</a>
         </div>
       </div>
     </div>
@@ -256,6 +275,8 @@
   </div>
 </section>
 
+</main>
+
 <!-- FOOTER -->
 <footer class="crisis-strip py-16 px-5 sm:px-8">
   <div class="max-w-6xl mx-auto grid sm:grid-cols-3 gap-10">
@@ -264,18 +285,18 @@
       <p class="text-sm opacity-70 leading-relaxed">Confidential mental health &amp; addiction support, Nairobi and nationwide.</p>
     </div>
     <div>
-      <p class="text-xs uppercase tracking-widest opacity-50 mb-3">Talk to us</p>
-      <a href="#" class="footer-whatsapp-cta text-sm underline block mb-2" target="_blank" rel="noopener">WhatsApp Business</a>
+      <p class="text-xs uppercase tracking-widest opacity-70 mb-3">Talk to us</p>
+      <a href="https://wa.me/254707848707?text=Hi%2C%20I'd%20like%20to%20book%20a%20free%20confidential%20consultation%20with%20Steady%20Ground%20Support." class="footer-whatsapp-cta text-sm underline block mb-2" target="_blank" rel="noopener">WhatsApp Business</a>
       <p class="text-sm opacity-70">NACADA helpline: <a href="tel:1192" class="underline">1192</a> (toll-free, 24/7)</p>
       <p class="text-sm opacity-70">Befrienders Kenya (emotional distress, weekdays 9&ndash;5): <a href="tel:+254722178177" class="underline">0722 178 177</a></p>
       <p class="text-sm opacity-70">Child Helpline: <a href="tel:116" class="underline">116</a></p>
     </div>
     <div>
-      <p class="text-xs uppercase tracking-widest opacity-50 mb-3">If this is an emergency</p>
+      <p class="text-xs uppercase tracking-widest opacity-70 mb-3">If this is an emergency</p>
       <p class="text-sm opacity-70 leading-relaxed">Go to your nearest hospital emergency department, or call 1192. This site does not provide emergency or crisis intervention.</p>
     </div>
   </div>
-  <div class="max-w-6xl mx-auto mt-10 pt-6 border-t border-white/10 text-xs opacity-50">
+  <div class="max-w-6xl mx-auto mt-10 pt-6 border-t border-white/10 text-xs opacity-70">
     &copy; <span id="year"></span> Steady Ground Support. All conversations are confidential.
   </div>
 </footer>
@@ -348,7 +369,7 @@ function renderQuestion(){
   document.getElementById('progress-fill').style.width = pct + '%';
   document.getElementById('back-btn').style.visibility = currentIndex === 0 ? 'hidden' : 'visible';
 
-  let html = `<p class="text-xs uppercase tracking-widest opacity-50 mb-2">Question ${currentIndex+1} of ${set.length}</p>`;
+  let html = `<p class="text-xs uppercase tracking-widest opacity-70 mb-2">Question ${currentIndex+1} of ${set.length}</p>`;
   html += `<h3 class="font-display text-xl sm:text-2xl font-semibold mb-6">${item.q}</h3>`;
   html += `<div class="flex flex-col gap-3">`;
   item.options.forEach(([label, val], i) => {
@@ -423,18 +444,18 @@ function showResults(){
   const withdrawalNote = currentPath === 'self' ? `<p class="text-sm leading-relaxed mb-6">If you drink heavily or use every day, speak to a medical professional before stopping suddenly. Withdrawal can be dangerous.</p>` : '';
   results.innerHTML = `
     ${urgentNote}
-    <p class="text-xs uppercase tracking-widest opacity-50 mb-2">Your result</p>
+    <p class="text-xs uppercase tracking-widest opacity-70 mb-2">Your result</p>
     <h3 class="font-display text-2xl font-semibold mb-3">${level}</h3>
     <p class="text-sm leading-relaxed opacity-80 mb-6">${tone}</p>
     ${withdrawalNote}
-    <p class="text-xs opacity-60 mb-6">This is a screening tool, not a diagnosis. Only a licensed professional can assess your situation fully. Our first conversation is free and can point you to one.</p>
+    <p class="text-xs opacity-70 mb-6">This is a screening tool, not a diagnosis. Only a licensed professional can assess your situation fully. Our first conversation is free and can point you to one.</p>
     <div class="flex flex-wrap gap-3">
       <a href="${waLink(waMsgWithAnswers)}" target="_blank" rel="noopener" class="btn-primary font-medium px-6 py-3 rounded-full text-sm">Send my answers on WhatsApp</a>
       <a href="${waLink(waMsg)}" target="_blank" rel="noopener" class="btn-secondary font-medium px-6 py-3 rounded-full text-sm">Chat without sending answers</a>
       <button onclick="resetQuiz()" class="text-sm font-medium underline px-2 py-3">Take again</button>
     </div>
-    <p class="text-xs opacity-60 mt-4">If you send your answers, our team will see them and they will stay in your WhatsApp chat. You can read and edit the message before sending. On a shared phone, you may prefer to chat without them.</p>
-    <p class="text-xs opacity-50 mt-6 pt-6 border-t" style="border-color:var(--line);">In crisis? Call NACADA <a href="tel:1192" class="underline">1192</a> (toll-free, 24/7) or go to your nearest hospital emergency department.</p>
+    <p class="text-xs opacity-70 mt-4">If you send your answers, our team will see them and they will stay in your WhatsApp chat. You can read and edit the message before sending. On a shared phone, you may prefer to chat without them.</p>
+    <p class="text-xs opacity-80 mt-6 pt-6 border-t" style="border-color:var(--line);">In crisis? Call NACADA <a href="tel:1192" class="underline">1192</a> (toll-free, 24/7) or go to your nearest hospital emergency department.</p>
   `;
   results.scrollIntoView({behavior:'smooth', block:'center'});
 }
