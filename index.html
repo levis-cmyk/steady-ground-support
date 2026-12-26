@@ -14,6 +14,7 @@
 <meta property="og:description" content="Free confidential consultation, rehab referrals, and family guidance.">
 <!-- LAUNCH: canonical, og:url and og:image need the final domain. See LAUNCH.md -->
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/work-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/zilla-slab-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -92,6 +93,9 @@
     outline-offset:2px;
   }
   .crisis-strip{background:var(--primary-deep); color:var(--bg);}
+  /* Logo watermark: wide screens only, faint, never intercepts clicks */
+  .hero-watermark{display:none;position:absolute;pointer-events:none;user-select:none;z-index:0;}
+  @media (min-width:1024px){.hero-watermark{display:block;width:400px;height:auto;right:max(2rem,calc(50% - 560px));top:50%;transform:translateY(-50%);opacity:.14;}}
 </style>
 </head>
 <body>
@@ -112,7 +116,7 @@
 <!-- NAV -->
 <header class="site-header sticky top-0 z-40 backdrop-blur border-b">
   <div class="max-w-6xl mx-auto px-5 sm:px-8 py-3 flex items-center justify-between">
-    <div class="font-display text-base sm:text-xl font-semibold tracking-tight whitespace-nowrap">Steady Ground <span style="color:var(--primary);">Support</span></div>
+    <a href="#main" class="font-display text-base sm:text-xl font-semibold tracking-tight whitespace-nowrap flex items-center" style="gap:10px;" aria-label="Steady Ground Support, home"><img src="logo.svg" alt="" width="44" height="45" style="height:40px;width:auto;"><span>Steady Ground <span style="color:var(--primary);">Support</span></span></a>
     <nav class="hidden md:flex items-center gap-8 text-sm" aria-label="Main">
       <a href="#assessment" class="hover:opacity-70">Self-Assessment</a>
       <a href="#services" class="hover:opacity-70">Services</a>
@@ -132,6 +136,7 @@
 <main id="main">
 <!-- HERO -->
 <section class="hero pt-14 pb-16 sm:pt-24 sm:pb-24 px-5 sm:px-8 relative overflow-hidden">
+  <img src="logo.svg" alt="" aria-hidden="true" class="hero-watermark" width="400" height="407">
   <div class="max-w-6xl mx-auto relative">
     <p class="eyebrow uppercase tracking-[0.2em] text-xs font-semibold mb-5">Confidential mental health support &middot; Nairobi &amp; nationwide referral network</p>
     <h1 class="font-display text-4xl sm:text-6xl leading-[1.08] font-semibold max-w-3xl" style="color:var(--primary-deep);">
