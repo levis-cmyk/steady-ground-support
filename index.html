@@ -100,9 +100,15 @@
     .site-header > div > a:first-child{font-size:1rem !important;}
     .site-header #nav-cta{padding-left:.9rem;padding-right:.9rem;}
   }
-  /* Logo watermark: wide screens only, faint, never intercepts clicks */
-  .hero-watermark{display:none;position:absolute;pointer-events:none;user-select:none;z-index:0;}
-  @media (min-width:1024px){.hero-watermark{display:block;width:400px;height:auto;right:max(2rem,calc(50% - 560px));top:50%;transform:translateY(-50%);opacity:.14;}}
+  /* Hero background image: right side only, fades into the page so text stays on the plain light area */
+  .hero{position:relative;}
+  .hero::before{content:"";position:absolute;top:0;bottom:0;right:0;width:62%;background:url('hero-bg.webp') center bottom/cover no-repeat;z-index:0;pointer-events:none;
+    -webkit-mask-image:linear-gradient(to right,transparent 0,#000 60%);mask-image:linear-gradient(to right,transparent 0,#000 60%);}
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:110px;background:linear-gradient(to top,var(--bg),rgba(245,248,250,0));z-index:0;pointer-events:none;}
+  .hero > div{position:relative;z-index:1;}
+  @media (max-width:767px){
+    .hero::before{left:0;width:auto;opacity:.55;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 70%);mask-image:linear-gradient(to bottom,transparent 0,#000 70%);}
+  }
 </style>
 </head>
 <body>
@@ -143,7 +149,6 @@
 <main id="main">
 <!-- HERO -->
 <section class="hero pt-14 pb-16 sm:pt-24 sm:pb-24 px-5 sm:px-8 relative overflow-hidden">
-  <img src="logo.svg" alt="" aria-hidden="true" class="hero-watermark" width="400" height="407">
   <div class="max-w-6xl mx-auto relative">
     <p class="eyebrow uppercase tracking-[0.2em] text-xs font-semibold mb-5">Confidential mental health support &middot; Nairobi &amp; nationwide referral network</p>
     <h1 class="font-display text-4xl sm:text-6xl leading-[1.08] font-semibold max-w-3xl" style="color:var(--primary-deep);">
