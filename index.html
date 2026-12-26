@@ -93,6 +93,13 @@
     outline-offset:2px;
   }
   .crisis-strip{background:var(--primary-deep); color:var(--bg);}
+  /* Tablet widths: keep the header on one line now that the logo sits beside the name */
+  @media (min-width:768px) and (max-width:1023px){
+    .site-header nav[aria-label="Main"]{gap:1rem !important;}
+    .site-header nav[aria-label="Main"] a{white-space:nowrap;}
+    .site-header > div > a:first-child{font-size:1rem !important;}
+    .site-header #nav-cta{padding-left:.9rem;padding-right:.9rem;}
+  }
   /* Logo watermark: wide screens only, faint, never intercepts clicks */
   .hero-watermark{display:none;position:absolute;pointer-events:none;user-select:none;z-index:0;}
   @media (min-width:1024px){.hero-watermark{display:block;width:400px;height:auto;right:max(2rem,calc(50% - 560px));top:50%;transform:translateY(-50%);opacity:.14;}}
