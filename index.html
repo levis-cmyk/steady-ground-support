@@ -109,6 +109,40 @@
   @media (max-width:767px){
     .hero::before{left:0;width:auto;opacity:.55;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 70%);mask-image:linear-gradient(to bottom,transparent 0,#000 70%);}
   }
+
+  /* ===== Motion: subtle, and off entirely for visitors who ask for reduced motion ===== */
+  /* 1. Section transitions: soft curved edges where tinted sections meet plain ones */
+  .curve{position:relative;}
+  .curve::before,.curve::after{content:"";position:absolute;left:0;right:0;height:34px;background:var(--bg);pointer-events:none;}
+  .curve::before{top:-1px;clip-path:ellipse(60% 100% at 50% 0);}
+  .curve::after{bottom:-1px;clip-path:ellipse(60% 100% at 50% 100%);}
+  /* 2. Scroll reveal: classes are added by script only, so nothing is hidden if script is off */
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1;transform:none;}
+  /* 3. Quiz step fade (the existing fade-in, a little quicker) and smoother progress bar */
+  .fade-in{animation-duration:.4s;}
+  .progress-fill{transition:width .45s cubic-bezier(.4,0,.2,1);}
+  /* 5. Micro interactions */
+  .site-header{transition:box-shadow .25s ease;}
+  .site-header.scrolled{box-shadow:0 6px 20px -14px rgba(24,37,51,0.45);}
+  .btn-primary:active,.btn-secondary:active{transform:scale(.97);}
+  .q-option{transition:background .15s ease, border-color .15s ease, transform .12s ease;}
+  .q-option:active{transform:scale(.985);}
+  .q-option.selected{position:relative; padding-right:2.75rem;}
+  .q-option.selected::after{content:"";position:absolute;right:1.15rem;top:50%;width:.45rem;height:.85rem;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-62%) rotate(45deg);}
+  .path-card > span.inline-block{transition:transform .18s ease;}
+  @media (hover:hover){
+    .path-card:hover > span.inline-block{transform:translateX(3px);}
+    .site-header nav[aria-label="Main"] a{padding-bottom:4px;background:linear-gradient(currentColor,currentColor) 0 100%/0% 1.5px no-repeat;transition:background-size .25s ease;}
+    .site-header nav[aria-label="Main"] a:hover{background-size:100% 1.5px; opacity:1;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+    .btn-primary:active,.btn-secondary:active,.q-option:active{transform:none;}
+    .path-card:hover > span.inline-block{transform:none;}
+    .site-header,.progress-fill,.q-option{transition:none;}
+  }
+  @media print{.reveal{opacity:1 !important;transform:none !important;transition:none !important;}}
 </style>
 </head>
 <body>
@@ -195,7 +229,7 @@
 </section>
 
 <!-- ASSESSMENT -->
-<section class="py-20 px-5 sm:px-8" id="assessment" style="background:var(--tint);">
+<section class="curve py-20 px-5 sm:px-8" id="assessment" style="background:var(--tint);">
   <div class="max-w-2xl mx-auto">
     <h2 class="font-display text-3xl sm:text-4xl font-semibold text-center">Self-Assessment</h2>
     <p class="text-center mt-3 opacity-75 text-sm">Private. Not saved anywhere. Takes about 2 minutes.</p>
@@ -255,7 +289,7 @@
 </section>
 
 <!-- BOOKS / GUIDES -->
-<section class="py-20 px-5 sm:px-8" id="resources" style="background:var(--tint);">
+<section class="curve py-20 px-5 sm:px-8" id="resources" style="background:var(--tint);">
   <div class="max-w-6xl mx-auto">
     <h2 class="font-display text-3xl sm:text-4xl font-semibold text-center mb-4">Resources you can keep</h2>
     <p class="text-center opacity-75 max-w-lg mx-auto mb-14">Written for real situations, not textbooks.</p>
@@ -476,6 +510,45 @@ function showResults(){
   `;
   results.scrollIntoView({behavior:'smooth', block:'center'});
 }
+</script>
+
+<script>
+/* ============ MOTION (visual only; does not touch the quiz, WhatsApp links or messages) ============ */
+(function(){
+  // Header gets a soft shadow once the page has scrolled
+  var header = document.querySelector('.site-header'), ticking = false;
+  function onScroll(){
+    if(ticking) return; ticking = true;
+    requestAnimationFrame(function(){ header.classList.toggle('scrolled', window.scrollY > 8); ticking = false; });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // Scroll reveal: skipped for reduced motion or old browsers. The hero, crisis strip, quiz panels and footer never animate.
+  if(!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var targets = [].slice.call(document.querySelectorAll(
+    'main > section:not(.hero) h2, main > section:not(.hero) h2 + p, main > section:not(.hero) .card, main > section:not(.hero) .path-card'
+  )).filter(function(el){ return el.id !== 'question-container' && el.id !== 'results-container'; });
+  var counts = new Map();
+  targets.forEach(function(el){
+    var n = counts.get(el.parentNode) || 0; counts.set(el.parentNode, n + 1);
+    el.dataset.delay = Math.min(n, 3) * 90;
+  });
+  function reveal(el){
+    var d = +el.dataset.delay;
+    el.style.transitionDelay = d + 'ms';
+    el.classList.add('in');
+    // Once shown, hand the element back to its normal styles so hover effects work as before
+    setTimeout(function(){ el.classList.remove('reveal','in'); el.style.transitionDelay = ''; }, 700 + d);
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ io.unobserve(e.target); reveal(e.target); } });
+  }, {threshold:0.12, rootMargin:'0px 0px -6% 0px'});
+  targets.forEach(function(el){
+    var r = el.getBoundingClientRect();
+    if(r.top < window.innerHeight * 0.9 && r.bottom > 0) return; // already on screen: leave visible
+    el.classList.add('reveal'); io.observe(el);
+  });
+})();
 </script>
 </body>
 </html>
